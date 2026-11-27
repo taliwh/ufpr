@@ -1,0 +1,7 @@
+Utilizando o gdb no executável resposta, obtido através dos arquivos main.c mensagem.c mensagem.h da aula 22, temos 2 stubs e 1 parte do plt que chama a linkedição dinamica:
+
+isso acontece apos as funcoes <__isoc23_scanf@plt>: ou <__isoc23_scanf@plt>: 
+
+
+Após scanf e mensagem serem resolvidos pelo linker dinamico, o endereco ja fica pronto no GOT entao n preicsa ir no plt mais
+
