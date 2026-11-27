@@ -13,12 +13,32 @@ exemplo do que acontece no scanf, comecando pelo <__isoc23_scanf@plt>:
     1094:	ff 25 76 2f 00 00    	jmp    *0x2f76(%rip)       // aqui ele pula para o endereco que esta armazenado em 0x2f76(%rip), na GOT
     109a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
 
-após isso, ele vai para a stub referente ao scanf, q eh identificada como 0x2 em hexa no push:
+após isso, ele vai para a stub referente ao scanf, q eh identificado como 0x2 em hexa no push:
 
     1054:	68 02 00 00 00       	push   $0x2
+    1059:	e9 c2 ff ff ff       	jmp    1020 <_init+0x20> // aqui ele pula para o endereco do comeco da secao plt
+    105e:	66 90                	xchg   %ax,%ax
+
+sao gerados 3 stubs, um pro printf, outro pro scanf e um para uma funcao que verifica o canário da stack:
+
+    1034:	68 00 00 00 00       	push   $0x0 
+    1039:	e9 e2 ff ff ff       	jmp    1020 <_init+0x20>
+    103e:	66 90                	xchg   %ax,%ax
+    1040:	f3 0f 1e fa          	endbr64
+    1044:	68 01 00 00 00       	push   $0x1 
+    1049:	e9 d2 ff ff ff       	jmp    1020 <_init+0x20>
+    104e:	66 90                	xchg   %ax,%ax
+    1050:	f3 0f 1e fa          	endbr64
+    1054:	68 02 00 00 00       	push   $0x2 
     1059:	e9 c2 ff ff ff       	jmp    1020 <_init+0x20>
     105e:	66 90                	xchg   %ax,%ax
 
-ele pula rpo comeco do plt q dps chama o linker dinamico e arruma
 
-ai dps ele carega e n chama o linker dinamico mais
+cada stub pula pro comeco da secao plt, que chama o linkeditor dinamico e vai para a funcao 
+
+    1020:	ff 35 ca 2f 00 00    	push   0x2fca(%rip)        # 3ff0 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 cc 2f 00 00    	jmp    *0x2fcc(%rip)        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+após o carregamento da funcao, ao chamar o scanf ( ou qualquer outra funcao que ja tenha passado pelo linkeditor dinamico ), o linker armazena o endereco dessa funcao na GOT]
+dessa forma, ao ser carregada novamente, a funcao nao precisa voltar para o .plt e é executada direto
