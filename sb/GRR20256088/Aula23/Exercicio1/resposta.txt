@@ -1,7 +1,24 @@
-Utilizando o gdb no executável resposta, obtido através dos arquivos main.c mensagem.c mensagem.h da aula 22, temos 2 stubs e 1 parte do plt que chama a linkedição dinamica:
+Utilizando objdump no binario resposta, a main chama 3 funcoes:
 
-isso acontece apos as funcoes <__isoc23_scanf@plt>: ou <__isoc23_scanf@plt>: 
+call   1090 <__isoc23_scanf@plt>
+call   1080 <printf@plt>
+call   1070 <__stack_chk_fail@plt> // funcao q verifica o canario
 
+essas funcoes sao encarregadas de encaminhar a cpu para o endereco que esta armazenado na GOT
 
-Após scanf e mensagem serem resolvidos pelo linker dinamico, o endereco ja fica pronto no GOT entao n preicsa ir no plt mais
+exemplo do que acontece no scanf, comecando pelo <__isoc23_scanf@plt>:
 
+0000000000001090 <__isoc23_scanf@plt>:
+    1090:	f3 0f 1e fa          	endbr64
+    1094:	ff 25 76 2f 00 00    	jmp    *0x2f76(%rip)       // aqui ele pula para o endereco que esta armazenado em 0x2f76(%rip), na GOT
+    109a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+após isso, ele vai para a stub referente ao scanf, q eh identificada como 0x2 em hexa no push:
+
+    1054:	68 02 00 00 00       	push   $0x2
+    1059:	e9 c2 ff ff ff       	jmp    1020 <_init+0x20>
+    105e:	66 90                	xchg   %ax,%ax
+
+ele pula rpo comeco do plt q dps chama o linker dinamico e arruma
+
+ai dps ele carega e n chama o linker dinamico mais
