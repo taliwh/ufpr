@@ -1,0 +1,6 @@
+o malloc mantem informações sobre os blocos de memoria livres, geralmente usando listas encadeadas que armazenam o tamanho
+e o endereço de cada bloco. quando recebe um pedido, procura um bloco com tamanho suficiente e pode dividir blocos maiores. 
+já o free marca o bloco como livre e pode juntar blocos livres vizinhos para reutilizá-los depois.
+
+uma das técnicas é o algoritmo buddy, que trabalha com blocos de tamanhos que são potências de 2. quando necesssrio, divide 
+um bloco maior em dois menores e ao liberar a memória, junta os dois novamente caso ambos estejam livres.

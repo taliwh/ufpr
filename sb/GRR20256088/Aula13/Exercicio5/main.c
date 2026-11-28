@@ -1,27 +1,17 @@
-
-
-
 #include <stdio.h>
-#include <stdlib.h>
 
-void ascii(int val, char *p) {
-    if val
-    *p = val % 10;
-    ascii(val/10, p + 1);
+int itoa(int n, char *c);
 
+int main() {
+    int valor;
+    char string[12];
 
-}
+    scanf("%d", &valor);
 
-int main() { 
-    char *p;
-    int val;
+    int qtd = itoa(valor, string);
 
-    scanf("%d", &val);
+    printf("string: %s\n", string);
+    printf("quantidade de caracteres: %d\n", qtd);
 
-    ascii(val, p);
-    
-    printf("%s\n", p);
-
-    free(p);
     return 0;
 }

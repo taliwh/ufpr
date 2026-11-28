@@ -1,1 +1,1 @@
-a) endereco de retorno, registradores, ?
+empilhar o endereco de retorno, estado das flags do processador (Zero flag, etc)

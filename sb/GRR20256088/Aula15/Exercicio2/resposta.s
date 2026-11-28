@@ -32,7 +32,7 @@ itoa:
     movq %rsp, %rbp
     subq $16, %rsp
 
-    movslq %edi, %rdi # tranforma o int de 32 em 64 bits com a parte alta zerada
+    movslq %edi, %rdi # tranforma o int de 32 em 64 bits 
 if1:
     cmpq $0, %rdi
     jge fim1 # se n for maior ou igual que 0 nao faz o primeiro if

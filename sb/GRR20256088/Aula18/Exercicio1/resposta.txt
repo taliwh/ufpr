@@ -1,0 +1,1 @@
+Porque, apesar de usarem x86-64, windows e linux possuem abis diferentes. uma vm executa o sistema operacional para o qual o programa foi compilado, enquanto um emulador adapta a execução para funcionar no outro ambiente.

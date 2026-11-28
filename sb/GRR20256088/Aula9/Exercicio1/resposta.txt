@@ -1,0 +1,6 @@
+saida:
+abc xyz!
+ABC XYZ!
+
+b) O programa vai gerar um segmentation fault, porque a seção .rodata 
+é somente leitura
