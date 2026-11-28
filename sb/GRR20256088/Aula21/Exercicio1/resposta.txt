@@ -1,0 +1,16 @@
+arquivo mat.o
+0000000000000000 T soma
+
+arquivo console.o
+0000000000000000 T imprimirResultado
+                 U printf // funcao da lib c
+
+arquivo main.o
+                 U imprimirResultado
+0000000000000000 T main
+                 U soma
+
+
+As funcoes que estao no arquivo comecam com endereco 0 na secao .text, por isso o T.
+Como ainda nao foi linkado, as funcoes da lib mat, console e a lib c, ainda apresentam o U 
+de undefined no nm, porque ainda nao sabemos quais seus enderecos.

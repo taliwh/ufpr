@@ -1,0 +1,6 @@
+na linkedicao dinamica, o executavel é pequeno porque só referencia a libc
+externa (printf@plt), resolvendo durante a execucao.
+
+na estatica, o linkeditor embute os módulos usados da libc direto no binário, 
+deixando muito maior, porem sem dependências externas.
+

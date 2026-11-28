@@ -2,7 +2,7 @@ Utilizando objdump no binario resposta, a main chama 3 funcoes:
 
 call   1090 <__isoc23_scanf@plt>
 call   1080 <printf@plt>
-call   1070 <__stack_chk_fail@plt> // funcao q verifica o canario
+call   1070 <__stack_chk_fail@plt> // funcao q eh chamada caso o canario da stack tenha sido alterado
 
 essas funcoes sao encarregadas de encaminhar a cpu para o endereco que esta armazenado na GOT
 
@@ -40,5 +40,5 @@ cada stub pula pro comeco da secao plt, que chama o linkeditor dinamico e vai pa
     1026:	ff 25 cc 2f 00 00    	jmp    *0x2fcc(%rip)        # 3ff8 <_GLOBAL_OFFSET_TABLE_+0x10>
     102c:	0f 1f 40 00          	nopl   0x0(%rax)
 
-após o carregamento da funcao, ao chamar o scanf ( ou qualquer outra funcao que ja tenha passado pelo linkeditor dinamico ), o linker armazena o endereco dessa funcao na GOT]
-dessa forma, ao ser carregada novamente, a funcao nao precisa voltar para o .plt e é executada direto
+após o carregamento da funcao, ao chamar o scanf ( ou qualquer outra funcao que ja tenha passado pelo linkeditor dinamico ), o linker armazena 
+o endereco dessa funcao na GOT. dessa forma, ao ser carregada novamente, a funcao nao precisa voltar para o .plt e é executada direto.

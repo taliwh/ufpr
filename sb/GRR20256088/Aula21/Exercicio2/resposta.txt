@@ -1,0 +1,17 @@
+objdump -d do binario:
+
+0000000000001149 <main>:
+    ..
+    116d:	e8 3f 00 00 00       	call   11b1 <soma>
+    ..
+    117a:	e8 07 00 00 00       	call   1186 <imprimirResultado>
+
+
+0000000000001186 <imprimirResultado>:
+..
+
+00000000000011b1 <soma>:
+..
+
+o linkeditor ajusta os enderecos zerados, colando no arquivo binario as funcoes
+com os enderecos diferentes, de acordo com a ordem em que elas foram chamadas.

@@ -1,0 +1,5 @@
+
+40115b:	4c 8d 25 b6 1e 00 00 	lea    0x1eb6(%rip),%r12        # 403018 <VETOR>
+401162:	4c 8d 2d af 1e 00 00 	lea    0x1eaf(%rip),%r13        # 403018 <VETOR>
+
+nessas linhas obtidas pelo objdump, ha o uso do leaq em relacao ao rip
