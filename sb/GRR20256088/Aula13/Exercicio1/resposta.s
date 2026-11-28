@@ -1,6 +1,6 @@
     .section .rodata
     printformat:
-        .string "%d) GNU is not Unix, address: %p\n"
+        .string "EU TE AMO"
 
     .text
     .type acronimo, @function

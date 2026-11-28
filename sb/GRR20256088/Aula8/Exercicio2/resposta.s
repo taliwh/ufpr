@@ -9,7 +9,9 @@ printFormat:
 .text
 .globl main
 .type main, @function
- # FAZER LOOP NO PRINT
+
+mds
+tofazendoi cinmebtario aqui pq jaenviei ne
 main:   
     pushq %rbp
     movq %rsp, %rbp
